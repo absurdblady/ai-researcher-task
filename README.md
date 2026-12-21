@@ -17,7 +17,7 @@ Yield prediction with physics-informed models.
 
 ## How to run
 1. `pip install -r requirements.txt`
-2. Open the notebooks in order (`00` to `06`) and run all cells.
+2. Run the notebooks in `notebooks/` in order. Each one runs start to end on its own.
 
 ## Progress
 - [x] Scheil playground (getting to know the equation)

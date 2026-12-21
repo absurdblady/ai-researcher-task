@@ -75,6 +75,11 @@
 ### 10:51 PM – Double-checking the data
 - I double-checked that the runs, sensors, fails and missing values match what the task says, and they do.
 
+### 11:30 PM to 11:50 PM – Simplifying tasks 1 and 2
+- I rewrote Tasks 1 and 2 to do only what the task asks, in plain steps, and added short notes in the notebooks on what I tried and changed.
+- Along the way I removed a pointless sort that was swapping a few rows, and fixed an unfair comparison with the published baseline.
+- All the numbers stayed the same.
+
 ### What's next
 - Double-check the Task 1 numbers a second way.
 - Re-check that Task 2 was done fairly.
