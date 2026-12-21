@@ -80,7 +80,15 @@
 - Along the way I removed a pointless sort that was swapping a few rows, and fixed an unfair comparison with the published baseline.
 - All the numbers stayed the same.
 
+## 21 December 2026 (Day 2)
+
+### Around 12:15 AM to 12:30 AM – Final notebook and starting task 3
+- I started `final.ipynb`, the one notebook I'll submit, and put clean versions of Tasks 1 and 2 in it. The rough versions stay in `notebooks/`.
+- I started Task 3 with a practice test: the newest 20% of the training runs, so I can tune settings without touching the real test.
+- Only 6 failures ended up in the practice test, which feels too few to trust. I'm keeping it for now.
+- First try with the Task 2 model scored 0.562 on the practice test, about the same as before.
+
 ### What's next
-- Double-check the Task 1 numbers a second way.
-- Re-check that Task 2 was done fairly.
-- Start Task 3.
+- Task 3: tune logistic regression, then try a random forest and gradient boosting.
+- Task 4: leakage.
+- Add both to the final notebook.
