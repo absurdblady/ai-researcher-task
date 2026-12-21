@@ -1,80 +1,87 @@
 # LOG
 
-## 2026-12-20 (day 1)
+## 18–19 December 2026 (Before Day 1)
 
-**goal:** understand the task and the physics before writing any real code
+- I received the task and read through it to get a sense of what was being asked.
+- Since the crystal part of the task is built on physics, I went back to my Germanium Guide and skimmed through it to see what I'd need.
+  - The Germanium Guide is a beginner study guide (about 386 pages) that I had Claude put together for me on 16 December, before I got this task, to help me understand the Ge-STAR project.
+  - It covers the physics of growing germanium crystals, the basics of machine learning, and how AI is being used in the project, with every new term explained in plain words.
+- A lot of it went over my head, especially the actual experiment results and the lab work, like how the crystals are grown and measured.
+- I didn't write any code or commit anything on these days. It was mostly reading and trying to figure out where to start.
 
-**what i did**
-- read the task doc
-- looked at the secom data: 1567 runs, 590 sensors, 104 fails, lots of missing values
-- figured out the task is 2 halves: 1-4 is secom (sensor data), 5-6 is the scheil crystal stuff. they're not connected
-- read the scheil chapter from my own germanium guide, then 2 simpler pdfs
-- ran a playground notebook (notebooks/00_scheil_playground.ipynb) with 7 small experiments to build intuition
+## 20 December 2026 (Day 1)
 
-**what i got wrong**
-- thought the curves meant solid vs liquid. everything is already solid, y is just how much impurity is stuck at that spot
-- thought k = 1 was "neutral". it's flat, the solid takes exactly what the liquid has
-- thought more phosphorus "keeps it liquid". no, it pushes the net negative so it leaves the band sooner
-- read the 500 crystal histogram like a timeline lol
+### Around 11:30 AM – Reading the task
+- I started the day by reading through the task carefully, and it took me a little while to realize it's really two separate projects in one.
+- The first half (tasks 1 to 4) is about SECOM, which is sensor data from a chip factory, and the goal is to figure out which production runs are going to fail.
+- The second half (tasks 5 and 6) is about growing crystals, and it uses a physics formula called the Scheil equation to describe where impurities end up inside a crystal.
+- I opened the data files to see what I was working with: 1,567 production runs, each with readings from 590 sensors, and only 104 of them failed.
+- A lot of the sensor readings are simply missing.
 
-**results**
-- example crystal (B 5e10, Al 2e10, Ga 2e10, P 1.5e11): yield 0.929
-- yield starts dropping around P = 1e11
-- 500 random crystals (seed 0): median 0.911, 24 at yield 0, 120 at >= 0.99
-- freezing loop matches scheil at 1000 steps, so the formula is just freezing tiny bits forever
+### Around 12:30 PM – Learning the physics
+- I'm not a physics student, so I knew I couldn't jump straight into the crystal tasks.
+- I went back to the Scheil chapter in my Germanium Guide and read it first, though some of it went over my head.
+- I followed it up with two simpler explanations that had more pictures, and things started to make more sense.
 
-**decisions**
-- noise: reading "about 80%" as multiply/divide by 1.8 (sigma = ln 1.8). not sure, might try 0.8 too
+### Around 9:30 PM – Playing with the formula
+- Reading only gets you so far, so I opened a notebook (`00_scheil_playground.ipynb`) and ran seven small experiments to see how the formula actually behaves.
+- I got quite a few things wrong at first, and I want to write them down honestly:
+  - I thought the curves showed whether the material was solid or liquid, but everything on the graph is already solid. The curve just shows how much impurity got trapped at each spot along the crystal.
+  - I thought k = 1 meant the impurity was "neutral", but it actually means the line is flat, so the impurity is spread evenly from one end to the other.
+  - I thought adding more phosphorus "kept it liquid", when really it just makes the end of the crystal unusable sooner.
+  - I read the chart of 500 crystals as if it were a timeline, when it's actually a count of how many crystals ended up with each score.
+- Once I corrected these, the numbers started to make sense:
+  - In my example crystal, about 93% of it was usable.
+  - Phosphorus only started causing real damage once it got high enough (around 10^11).
+  - Across 500 random crystals, the typical one was about 91% usable, 24 were completely unusable, and 120 were almost perfect.
+- One thing I'm still unsure about: the task says measurements are "about 80%" off. I've taken that to mean a reading could be up to about 1.8 times too high or too low, but I'm not certain that's what they meant.
 
-**next**
-- check plots 6-7 myself
-- task 1: explore secom
+### 10:03 PM – Setting up GitHub
+- I created a private GitHub repository and made my first commit, so all my work from here on is saved with dates.
 
-## 2026-12-20 (day 1, later): task 1 explore
+### 10:08 PM – Task 1: Getting to know the data
+- In `01_explore.ipynb`, I looked closely at the sensor data and found 41,951 missing values in total.
+- 116 of the sensors show the exact same number on every single run, which means they can't tell us anything.
+- Another 28 sensors are missing more than half of their readings.
+- Out of all the runs, 1,463 passed and 104 failed, so only about 6.6% failed.
+- The runs go from 19 July 2008 to 17 October 2008 and are already in order by date.
+- The most interesting part was realizing how misleading "accuracy" can be here:
+  - If I simply guess "pass" for every run, I'd be right 93% of the time, which sounds great.
+  - But I'd catch none of the 104 failures, and catching failures is the whole point.
+  - So a high accuracy number means almost nothing on this data.
 
-**goal:** load secom, look at what's in it, work out the "always pass" baseline
+### 10:14 PM – Task 2: My first model
+- In `02_time_split.ipynb`, I built my first real model.
+- I trained it on the oldest 70% of runs (78 failures) and tested it on the newest 30% (26 failures), like using the past to predict the future.
+- Before training, I removed the useless sensors and filled in the missing values, using only the training data, so the test data stayed completely unseen.
+- The model is called logistic regression. It's a fairly simple model that gives each run a "chance of failing".
+- I measured it in three ways:
+  - **Error score:** how often it gets things wrong, giving equal weight to passes and fails. A score of 0.5 means it's no better than guessing.
+  - **Ranking score:** how well it puts the risky runs above the safe ones. 0.5 is a coin flip and 1 is perfect.
+  - **Fails caught:** how many real failures it finds when it's only allowed to wrongly flag 5% of good runs.
 
-**what i did**
-- cleaned up the repo into folders and pushed to github (private)
-- made notebooks/01_explore.ipynb
-
-**results**
-- 1567 runs x 590 sensors, joined with the labels file side by side (same order)
-- 41,951 missing values. only 52 columns have none, 28 are more than half empty (worst: 1429 of 1567 missing)
-- 116 constant columns (same value every run)
-- 1463 pass / 104 fail (6.6% fail)
-- dates 19 jul 2008 to 17 oct 2008, already in time order
-- "always pass" = 93.4% accuracy but catches 0 of 104 fails
-
-**what went wrong**
-- nothing broke
-
-**next**
-- task 2: 70/30 time split, balanced error, roc auc, fails caught at 5% false alarm, regularised logistic regression
-- figure out what to do with the empty and constant columns (do it after the split)
-
-## 2026-12-20 (day 1, later): task 2 time split
-
-**goal:** train on the oldest 70% of runs, test on the newest 30%, fit a regularised logistic regression and compare with "always pass"
-
-**what i did**
-- made notebooks/02_time_split.ipynb
-- split at row 1096. train = 19 jul to 26 sep (78 fails of 1096), test = 26 sep to 17 oct (26 fails of 471)
-- cleaning using train only: dropped 122 constant + 24 mostly empty columns (146 total, 444 left), filled missing with train medians, scaled with train mean/std
-- logistic regression with alpha = 10 (= C 0.1), class_weight balanced. picked alpha without tuning
-
-**results**
-
-| model | balanced error | roc auc | fails caught at 5% false alarm |
+| | Error score | Ranking score | Fails caught |
 |---|---|---|---|
-| always pass | 0.500 | 0.500 | 0 of 26 |
-| logistic regression | 0.515 | 0.589 | 1 of 26 |
+| Always say "pass" | 0.500 | 0.500 | 0 of 26 |
+| My model | 0.515 | 0.589 | 1 of 26 |
 
-- at the 0.5 cutoff: 0 fails caught, 13 false alarms
+- Honestly, the result was disappointing, because my model did slightly worse than just saying "pass" every time.
+- I think the reason is that it had 444 sensors to learn from but only 78 failures, so instead of learning real patterns it ended up memorizing random noise.
+- I also didn't tune its settings, because tuning them by looking at the test results would be a form of cheating.
 
-**what went wrong**
-- the model is worse than the baseline on balanced error. probably too many sensors (444) for too few fails (78), so it overfits the older runs
-- sklearn gave a warning that C is going away, switched to alpha = 10 (same thing)
+### 10:28 PM to 10:41 PM – Tidying up
+- I spent some time writing the README, organizing the folders and renaming a few files, so the project is easier to follow.
 
-**next**
-- task 3: fewer sensors, tune alpha with a time-ordered split inside train only, try a tree model and one more
+### 10:51 PM – Double-checking the data
+- Before going any further, I wanted to be sure the data really was what the task described.
+- The number of runs, sensors and failures all matched (1,567, 590 and 104).
+- I counted the missing values in two different ways, and both gave 41,951.
+- Both files have 1,567 lines, so matching each label to its run is safe.
+- The dates are written day first, since one of them starts with 31, which can't be a month.
+- All the labels are either pass or fail, with nothing unexpected.
+- The one thing I can't fully prove is that both files are in the same order, because there's no run ID to match them by. But the line counts match and the dates run in order, so I'm fairly confident.
+
+### What's next
+- Double-check the Task 1 numbers a second way.
+- Re-check that Task 2 was done fairly.
+- Start Task 3.
