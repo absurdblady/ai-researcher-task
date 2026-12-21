@@ -29,3 +29,26 @@
 **next**
 - check plots 6-7 myself
 - task 1: explore secom
+
+## 2026-12-20 (day 1, later): task 1 explore
+
+**goal:** load secom, look at what's in it, work out the "always pass" baseline
+
+**what i did**
+- cleaned up the repo into folders (data/, notebooks/, learning/, notes/, task/) and pushed to github (private)
+- made notebooks/01_secom_explore.ipynb
+
+**results**
+- 1567 runs x 590 sensors, joined with the labels file side by side (same order)
+- 41,951 missing values. only 52 columns have none, 28 are more than half empty (worst: 1429 of 1567 missing)
+- 116 constant columns (same value every run)
+- 1463 pass / 104 fail (6.6% fail)
+- dates 19 jul 2008 to 17 oct 2008, already in time order
+- "always pass" = 93.4% accuracy but catches 0 of 104 fails
+
+**what went wrong**
+- nothing broke. 2 of the pdfs were open in a viewer so they couldn't be moved, copies are in learning/
+
+**next**
+- task 2: 70/30 time split, balanced error, roc auc, fails caught at 5% false alarm, regularised logistic regression
+- figure out what to do with the empty and constant columns (do it after the split)
