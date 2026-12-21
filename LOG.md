@@ -8,7 +8,7 @@
 - read the task doc
 - looked at the secom data: 1567 runs, 590 sensors, 104 fails, lots of missing values
 - figured out the task is 2 halves: 1-4 is secom (sensor data), 5-6 is the scheil crystal stuff. they're not connected
-- read the scheil chapter from my own germanium guide, then 2 simpler pdfs (learning/)
+- read the scheil chapter from my own germanium guide, then 2 simpler pdfs
 - ran a playground notebook (notebooks/00_scheil_playground.ipynb) with 7 small experiments to build intuition
 
 **what i got wrong**
@@ -35,8 +35,8 @@
 **goal:** load secom, look at what's in it, work out the "always pass" baseline
 
 **what i did**
-- cleaned up the repo into folders (data/, notebooks/, learning/, notes/, task/) and pushed to github (private)
-- made notebooks/01_secom_explore.ipynb
+- cleaned up the repo into folders and pushed to github (private)
+- made notebooks/01_explore.ipynb
 
 **results**
 - 1567 runs x 590 sensors, joined with the labels file side by side (same order)
@@ -47,7 +47,7 @@
 - "always pass" = 93.4% accuracy but catches 0 of 104 fails
 
 **what went wrong**
-- nothing broke. 2 of the pdfs were open in a viewer so they couldn't be moved, copies are in learning/
+- nothing broke
 
 **next**
 - task 2: 70/30 time split, balanced error, roc auc, fails caught at 5% false alarm, regularised logistic regression

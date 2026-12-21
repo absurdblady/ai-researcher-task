@@ -13,3 +13,8 @@ __pycache__/
 # old copies at the top level, still open in a viewer
 /Scheil_Simple.pdf
 /Simulation_Step_by_Step.pdf
+
+# not part of the repo
+learning/
+task/
+notes/
