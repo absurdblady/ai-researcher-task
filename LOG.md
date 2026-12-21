@@ -73,13 +73,7 @@
 - I spent some time writing the README, organizing the folders and renaming a few files, so the project is easier to follow.
 
 ### 10:51 PM – Double-checking the data
-- Before going any further, I wanted to be sure the data really was what the task described.
-- The number of runs, sensors and failures all matched (1,567, 590 and 104).
-- I counted the missing values in two different ways, and both gave 41,951.
-- Both files have 1,567 lines, so matching each label to its run is safe.
-- The dates are written day first, since one of them starts with 31, which can't be a month.
-- All the labels are either pass or fail, with nothing unexpected.
-- The one thing I can't fully prove is that both files are in the same order, because there's no run ID to match them by. But the line counts match and the dates run in order, so I'm fairly confident.
+- I double-checked that the runs, sensors, fails and missing values match what the task says, and they do.
 
 ### What's next
 - Double-check the Task 1 numbers a second way.
