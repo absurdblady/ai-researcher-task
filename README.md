@@ -9,4 +9,4 @@ My work for the one-week AI Researcher interview task: SECOM failure prediction 
 - `learning/`: reading material I used to understand the Scheil physics
 - `notes/`: my rough notes before cleaning them up
 
-**AI use:** AI helped me set up the project and write first drafts of the code. I ran everything, checked the numbers, and wrote the analysis.
+**AI use:** I used AI to help with setup, code drafts and wording. I ran and checked everything myself.
