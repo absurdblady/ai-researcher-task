@@ -52,3 +52,29 @@
 **next**
 - task 2: 70/30 time split, balanced error, roc auc, fails caught at 5% false alarm, regularised logistic regression
 - figure out what to do with the empty and constant columns (do it after the split)
+
+## 2026-12-20 (day 1, later): task 2 time split
+
+**goal:** train on the oldest 70% of runs, test on the newest 30%, fit a regularised logistic regression and compare with "always pass"
+
+**what i did**
+- made notebooks/02_time_split.ipynb
+- split at row 1096. train = 19 jul to 26 sep (78 fails of 1096), test = 26 sep to 17 oct (26 fails of 471)
+- cleaning using train only: dropped 122 constant + 24 mostly empty columns (146 total, 444 left), filled missing with train medians, scaled with train mean/std
+- logistic regression with alpha = 10 (= C 0.1), class_weight balanced. picked alpha without tuning
+
+**results**
+
+| model | balanced error | roc auc | fails caught at 5% false alarm |
+|---|---|---|---|
+| always pass | 0.500 | 0.500 | 0 of 26 |
+| logistic regression | 0.515 | 0.589 | 1 of 26 |
+
+- at the 0.5 cutoff: 0 fails caught, 13 false alarms
+
+**what went wrong**
+- the model is worse than the baseline on balanced error. probably too many sensors (444) for too few fails (78), so it overfits the older runs
+- sklearn gave a warning that C is going away, switched to alpha = 10 (same thing)
+
+**next**
+- task 3: fewer sensors, tune alpha with a time-ordered split inside train only, try a tree model and one more
