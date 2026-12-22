@@ -108,6 +108,36 @@
 - I added corrections under my old notes instead of rewriting them.
 - Open question: why did failures drop so much after August? Maybe the factory fixed something. If so, a model trained on July and August is learning from a different process than the one it gets tested on.
 
+## 22 December 2026 (Day 3)
+
+### Around 1:10 PM – Task 5: checking the simulator
+- I reused the Scheil code from my first notebook, where I tried out the equation on 20 December. I checked it with a number, not just a picture: adding up the impurity along the crystal gives back what the melt started with, to within 0.004%.
+- I guessed that a very dirty crystal would have yield 0. That was wrong. Lots of boron still leaves 47% usable and lots of phosphorus leaves 61%, because each one only ruins its own end of the crystal.
+
+### Around 1:20 PM – Noise and straight lines
+- The task's "±80% noise" can be read two ways, so I ran both. The answers barely changed.
+- Straight lines between the 4 points were off by 0.23 on average, and almost always too low.
+- Even with no noise at all they were off by 0.20, so the problem is the method, not the noise. The line from the 0.45 point to the 0.99 point cuts across the band too early.
+
+### Around 1:45 PM – Straight lines on a log scale
+- Drawing the lines on a log scale helped (0.15), but didn't fix it.
+
+### Around 2:00 PM – Fitting the Scheil curve
+- Fitting the Scheil curve was much better: off by 0.08.
+- The worst misses were crystals sitting right on the limit, where noise decides if they pass.
+- The fit gave negative boron for 72 crystals.
+
+### Around 2:15 PM – Not allowing negative boron
+- Forcing boron to be 0 or more didn't make it worse.
+
+### Around 2:30 PM – Wrong slice positions
+- With slice positions off by up to 0.1, the fit got slightly worse (0.092).
+- The straight lines seemed to get better, but shifting only the middle two samples showed that was two mistakes cancelling, not a real improvement.
+
+### Around 2:45 PM to 3:10 PM – Final plot and seed check
+- Made the estimated vs true yield plot for both methods.
+- Reran with 5 noise seeds: straight lines 0.23 to 0.24, Scheil fit 0.07 to 0.08, so the result holds.
+- The seed check also showed the small gain from forcing boron ≥ 0 is within the noise, so I only say it isn't worse.
+
 ### What's next
-- Task 5: physics fit.
-- Task 6: physics-informed ML.
+- Task 6.
