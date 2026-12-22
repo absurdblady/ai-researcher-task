@@ -9,6 +9,7 @@ Yield prediction with physics-informed models.
 ## Structure
 | Folder / file | What's in it |
 |---|---|
+| `final.ipynb` | all finished tasks in one notebook |
 | `LOG.md` | dated log of everything I did, including mistakes |
 | `notebooks/` | one notebook per task, run them in order |
 | `data/secom/` | the SECOM dataset (UCI, CC BY 4.0) |
@@ -23,8 +24,8 @@ Yield prediction with physics-informed models.
 - [x] Scheil playground (getting to know the equation)
 - [x] Task 1: explore SECOM
 - [x] Task 2: time split + logistic regression
-- [ ] Task 3: models
-- [ ] Task 4: leakage
+- [x] Task 3: models
+- [x] Task 4: leakage
 - [ ] Task 5: physics fit
 - [ ] Task 6: physics-informed ML
 - [ ] Task 7: write-up

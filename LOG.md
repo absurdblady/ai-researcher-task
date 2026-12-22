@@ -96,6 +96,13 @@
 - On the real test, nothing clearly beat "always pass". The random forest did best: ranking score 0.606, 3 of 26 failures caught, and a balanced error of 0.471 once I picked the cutoff on the practice test instead of using 0.5.
 - My takeaway: the factory seems to change over time, and with so few failures it's hard to tell a real improvement from luck.
 
+### 7:35 PM to 7:50 PM – Task 4: how much leaks would have fooled me
+- I reran the correct setup with 5 seeds. The forest moved between 0.557 and 0.621, so the Task 3 result (0.606) was a typical one, not a lucky one.
+- Splitting the runs at random instead of by time raised the score a lot: about +0.15 for the forest and +0.12 for boosting. If I had done it that way, the models would have looked like they work.
+- Doing the cleaning on all the runs before splitting made almost no difference. I think that's because those steps never look at pass or fail.
+- Picking the 50 "best" sensors using the test runs too gave a small but consistent boost (+0.022 on every seed). The test labels changed 13 of the 50 sensors it picked.
+- My takeaway: the split is the thing that matters most here, probably because the factory changes over time.
+
 ### What's next
-- Add Task 3 to the final notebook.
-- Task 4: leakage.
+- Task 5: physics fit.
+- Task 6: physics-informed ML.
