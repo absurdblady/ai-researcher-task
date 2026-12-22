@@ -13,7 +13,6 @@ Yield prediction with physics-informed models.
 | `LOG.md` | dated log of everything I did, including mistakes |
 | `notebooks/` | one notebook per task, run them in order |
 | `data/secom/` | the SECOM dataset (UCI, CC BY 4.0) |
-| `results/` | tables and plots the notebooks save |
 | `requirements.txt` | python packages needed |
 
 ## How to run
