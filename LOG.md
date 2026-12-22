@@ -88,7 +88,14 @@
 - Only 6 failures ended up in the practice test, which feels too few to trust. I'm keeping it for now.
 - First try with the Task 2 model scored 0.562 on the practice test, about the same as before.
 
+### 6:35 PM to 7:00 PM – Task 3: trying three models
+- I expected a stricter logistic regression to help, since Task 2 seemed to memorize noise. It was the opposite: looser did slightly better.
+- My practice test only had 6 failures, so I made it bigger (11 failures). The scores changed a lot, which showed the small one couldn't be trusted.
+- Keeping only the "best" sensors made things worse, below a coin flip. When I looked into it, the sensors that separated failures well in older runs had stopped mattering or flipped direction in newer runs.
+- The random forest's practice score swung from 0.485 to 0.671 just by changing the random seed. Gradient boosting looked best on practice (0.732) but dropped to 0.584 on the real test.
+- On the real test, nothing clearly beat "always pass". The random forest did best: ranking score 0.606, 3 of 26 failures caught, and a balanced error of 0.471 once I picked the cutoff on the practice test instead of using 0.5.
+- My takeaway: the factory seems to change over time, and with so few failures it's hard to tell a real improvement from luck.
+
 ### What's next
-- Task 3: tune logistic regression, then try a random forest and gradient boosting.
+- Add Task 3 to the final notebook.
 - Task 4: leakage.
-- Add both to the final notebook.
