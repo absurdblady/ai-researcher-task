@@ -103,6 +103,11 @@
 - Picking the 50 "best" sensors using the test runs too gave a small but consistent boost (+0.022 on every seed). The test labels changed 13 of the 50 sensors it picked.
 - My takeaway: the split is the thing that matters most here, probably because the factory changes over time.
 
+### 10:15 PM to 10:20 PM – Graphs for tasks 1 to 4
+- The graphs showed two things the tables didn't: the fail rate falls a lot over time, and the Task 2 "drift" was really 4 glitchy runs with readings like 9998.
+- I added corrections under my old notes instead of rewriting them.
+- Open question: why did failures drop so much after August? Maybe the factory fixed something. If so, a model trained on July and August is learning from a different process than the one it gets tested on.
+
 ### What's next
 - Task 5: physics fit.
 - Task 6: physics-informed ML.
