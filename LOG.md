@@ -139,5 +139,21 @@
 - Reran with 5 noise seeds: straight lines 0.23 to 0.24, Scheil fit 0.07 to 0.08, so the result holds.
 - The seed check also showed the small gain from forcing boron ≥ 0 is within the noise, so I only say it isn't worse.
 
+### Around 4:15 PM to 5:10 PM – Review and fixes
+- I had my work reviewed as if by the person grading it. It pointed out four claims I hadn't checked properly.
+- "+0.022 on every seed" in Task 4 was the average, not every seed. Fixed the wording.
+- Two claims I hadn't checked turned out to be true once I checked them: the 13 sensors the leaky pick swapped in really do work better on the test runs (0.646 vs 0.543), and getting only 1 zero-yield crystal in Task 6 is chance (about 4 expected).
+- Boosting gives the same result for every seed, so its "± 0.000" is one run, not five. Added that note.
+- Added a "still open" list to Tasks 3 to 5, and noted that I skipped the optional bootstrap in Task 4.
+
+### Around 4:00 PM to 5:20 PM – Task 6: predicting yield from the melt
+- The realistic crystals (boron k = 2.5) sit almost on top of the simulated ones, so the physics difference turned out smaller than I expected.
+- 80% of inputs are a default and only 20 test crystals, so I used 20 different splits. The median guess was off by 0.158.
+- Normal models were slightly worse than the median guess. They aim at the average yield (0.82), but the median (0.91) is the better single guess for this score. Trained on absolute error, the forest only matched the median.
+- Pre-training the network on simulated crystals helped (0.207 to 0.175), but it was still worse than the median. It predicted 0.765 at the default input, where the simulation says about 0.90.
+- Physics alone (average simulated yield for a similar net) was the only thing that beat the median: 0.141, better in 16 of 20 splits. Adding a learned forest on top made it worse, and a learned offset changed almost nothing.
+- With the real input for every crystal, physics alone gets 0.075. So the missing inputs are the real limit, not the model.
+
 ### What's next
-- Task 6.
+- Put Tasks 5 and 6 into the final notebook, and make the story fixes there.
+- Write the 2-page write-up and prepare the talk.
