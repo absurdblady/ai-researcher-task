@@ -100,7 +100,7 @@
 - I reran the correct setup with 5 seeds. The forest moved between 0.557 and 0.621, so the Task 3 result (0.606) was a typical one, not a lucky one.
 - Splitting the runs at random instead of by time raised the score a lot: about +0.15 for the forest and +0.12 for boosting. If I had done it that way, the models would have looked like they work.
 - Doing the cleaning on all the runs before splitting made almost no difference. I think that's because those steps never look at pass or fail.
-- Picking the 50 "best" sensors using the test runs too gave a small but consistent boost (+0.022 on every seed). The test labels changed 13 of the 50 sensors it picked.
+- Picking the 50 "best" sensors using the test runs too gave a small boost: +0.022 on average, and higher on every seed, though for the forest the gain ranged from 0.004 to 0.042. The test labels changed 13 of the 50 sensors it picked.
 - My takeaway: the split is the thing that matters most here, probably because the factory changes over time.
 
 ### 10:15 PM to 10:20 PM – Graphs for tasks 1 to 4
