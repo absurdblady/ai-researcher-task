@@ -153,7 +153,3 @@
 - Training the network on the simulated crystals first helped (0.207 to 0.175), but it was still worse than the median guess. It said 0.765 for the default input, when it should be around 0.90. Not sure why.
 - Using only the physics (the average yield of simulated crystals with a similar net) was the only thing that beat the median guess: 0.141, and it won in 16 of 20 splits. Putting a forest on top made it worse.
 - When I gave every crystal its real input, the physics got 0.075, about half the error. So the physics does help, but with 80% of the inputs being defaults, there isn't much for any model to work with.
-
-### What's next
-- Write the 2-page write-up and get ready for the talk.
-- Go through the 7 questions and think about where I actually got stuck the most.
