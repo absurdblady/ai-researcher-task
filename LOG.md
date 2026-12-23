@@ -151,5 +151,6 @@
 - Most inputs are just a default value and there are only 20 test crystals, so I did 20 different splits instead of one. Just guessing the median yield was off by 0.158.
 - The normal models did a bit worse than just guessing the median. I think it's because they guess near the average yield (0.82), and the median (0.91) is closer for most crystals. When I trained the forest on absolute error, it only matched the median guess.
 - Training the network on the simulated crystals first helped (0.207 to 0.175), but it was still worse than the median guess. It said 0.765 for the default input, when it should be around 0.90. Not sure why.
-- Using only the physics (the average yield of simulated crystals with a similar net) was the only thing that beat the median guess: 0.141, and it won in 16 of 20 splits. Putting a forest on top made it worse.
+- Using only the physics (the average yield of simulated crystals with a similar net) beat the median guess: 0.141, and it won in 16 of 20 splits. The Scheil guess with a learned offset also beat it (0.143, 15 of 20). Putting a forest on top made it worse.
+- I didn't build the optional PINN.
 - When I gave every crystal its real input, the physics got 0.075, about half the error. So the physics does help, but with 80% of the inputs being defaults, there isn't much for any model to work with.
