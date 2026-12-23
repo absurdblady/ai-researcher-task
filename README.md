@@ -27,7 +27,7 @@ Yield prediction with physics-informed models.
 - [x] Task 4: leakage
 - [x] Task 5: physics fit
 - [x] Task 6: physics-informed ML
-- [ ] Task 7: write-up
+- [x] Task 7: write-up
 
 ## AI use
 I used AI to help with setup, code drafts and wording. I ran and checked everything myself.
