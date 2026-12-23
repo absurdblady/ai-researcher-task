@@ -9,6 +9,7 @@ Yield prediction with physics-informed models.
 ## Structure
 | Folder / file | What's in it |
 |---|---|
+| `report.pdf` | 2-page write-up: what worked, what did not, final numbers, next steps |
 | `final.ipynb` | all finished tasks in one notebook |
 | `LOG.md` | dated log of everything I did, including mistakes |
 | `notebooks/` | one notebook per task, run them in order |
