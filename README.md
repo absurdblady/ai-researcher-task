@@ -25,8 +25,8 @@ Yield prediction with physics-informed models.
 - [x] Task 2: time split + logistic regression
 - [x] Task 3: models
 - [x] Task 4: leakage
-- [ ] Task 5: physics fit
-- [ ] Task 6: physics-informed ML
+- [x] Task 5: physics fit
+- [x] Task 6: physics-informed ML
 - [ ] Task 7: write-up
 
 ## AI use
