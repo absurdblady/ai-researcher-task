@@ -147,13 +147,13 @@
 - Added a "still open" list to Tasks 3 to 5, and noted that I skipped the optional bootstrap in Task 4.
 
 ### Around 4:00 PM to 5:20 PM – Task 6: predicting yield from the melt
-- The realistic crystals (boron k = 2.5) sit almost on top of the simulated ones, so the physics difference turned out smaller than I expected.
-- 80% of inputs are a default and only 20 test crystals, so I used 20 different splits. The median guess was off by 0.158.
-- Normal models were slightly worse than the median guess. They aim at the average yield (0.82), but the median (0.91) is the better single guess for this score. Trained on absolute error, the forest only matched the median.
-- Pre-training the network on simulated crystals helped (0.207 to 0.175), but it was still worse than the median. It predicted 0.765 at the default input, where the simulation says about 0.90.
-- Physics alone (average simulated yield for a similar net) was the only thing that beat the median: 0.141, better in 16 of 20 splits. Adding a learned forest on top made it worse, and a learned offset changed almost nothing.
-- With the real input for every crystal, physics alone gets 0.075. So the missing inputs are the real limit, not the model.
+- I thought changing boron's k to 2.5 would make the realistic crystals look very different from the simulated ones. They mostly didn't.
+- Most inputs are just a default value and there are only 20 test crystals, so I did 20 different splits instead of one. Just guessing the median yield was off by 0.158.
+- The normal models did a bit worse than just guessing the median. I think it's because they guess near the average yield (0.82), and the median (0.91) is closer for most crystals. When I trained the forest on absolute error, it only matched the median guess.
+- Training the network on the simulated crystals first helped (0.207 to 0.175), but it was still worse than the median guess. It said 0.765 for the default input, when it should be around 0.90. Not sure why.
+- Using only the physics (the average yield of simulated crystals with a similar net) was the only thing that beat the median guess: 0.141, and it won in 16 of 20 splits. Putting a forest on top made it worse.
+- When I gave every crystal its real input, the physics got 0.075, about half the error. So the physics does help, but with 80% of the inputs being defaults, there isn't much for any model to work with.
 
 ### What's next
-- Put Tasks 5 and 6 into the final notebook, and make the story fixes there.
-- Write the 2-page write-up and prepare the talk.
+- Write the 2-page write-up and get ready for the talk.
+- Go through the 7 questions and think about where I actually got stuck the most.
